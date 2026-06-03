@@ -9,3 +9,5 @@ db.sqlite3
 local_settings.py
 media/
 staticfiles/
+extracted_zip/
+.DS_Store

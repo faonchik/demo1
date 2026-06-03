@@ -1,217 +1,29 @@
 {% load static %}
 
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Пассажирам.РФ</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f5f5f5;
-            color: #000000;
-            margin: 0;
-            padding: 0;
-        }
-
-        .header {
-            background-color: #e0e0e0;
-            border-bottom: 2px solid #000000;
-            padding: 15px;
-        }
-
-        .navbar-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            text-decoration: none;
-            color: #000000;
-            font-size: 20px;
-            font-weight: bold;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .user-greeting {
-            font-size: 13px;
-        }
-
-        .nav-link {
-            text-decoration: underline;
-            color: blue;
-            font-size: 13px;
-        }
-
-        .nav-link:hover {
-            color: red;
-        }
-
-        .btn-register {
-            background-color: #008000;
-            color: white;
-            padding: 5px 10px;
-            border: 1px solid #000;
-            text-decoration: none;
-        }
-
-        .btn-register:hover {
-            background-color: #006400;
-        }
-
-        .btn-logout {
-            border: 1px solid #000;
-            padding: 5px 10px;
-            background-color: #ffcccc;
-            color: black;
-            text-decoration: none;
-        }
-
-        .btn-logout:hover {
-            background-color: #ff9999;
-        }
-
-        .main-content {
-            max-width: 1000px;
-            margin: 20px auto;
-            padding: 20px;
-            background-color: white;
-            border: 1px solid black;
-        }
-
-        .card {
-            border: 1px solid black;
-            padding: 20px;
-            max-width: 450px;
-            margin: 20px auto;
-            background-color: #fafafa;
-        }
-
-        .card h2 {
-            font-size: 18px;
-            margin-bottom: 15px;
-            text-align: center;
-        }
-
-        form p {
-            margin-bottom: 10px;
-        }
-
-        form label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 3px;
-            font-size: 12px;
-        }
-
-        form input[type="text"],
-        form input[type="password"],
-        form input[type="email"],
-        form input[type="number"],
-        form select,
-        .form-control {
-            width: 100%;
-            padding: 5px;
-            border: 1px solid black;
-            font-size: 12px;
-            font-family: Arial, sans-serif;
-            background-color: white;
-            box-sizing: border-box;
-        }
-
-        form .helptext {
-            font-size: 11px;
-            color: #555555;
-            margin-top: 2px;
-        }
-
-        form .helptext ul {
-            padding-left: 15px;
-            margin-top: 3px;
-        }
-
-        form .errorlist {
-            color: red;
-            font-size: 11px;
-            margin-bottom: 5px;
-        }
-
-        .btn-submit {
-            background-color: #0056b3;
-            color: white;
-            border: 1px solid black;
-            padding: 8px;
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 10px;
-        }
-
-        .btn-submit:hover {
-            background-color: #004080;
-        }
-
-        .form-footer {
-            margin-top: 15px;
-            font-size: 12px;
-            text-align: center;
-        }
-
-        .form-footer a {
-            color: blue;
-            text-decoration: underline;
-        }
-
-        .alert-error {
-            background-color: #ffcccc;
-            border: 1px solid red;
-            color: red;
-            padding: 8px;
-            margin-bottom: 15px;
-            font-size: 12px;
-        }
-    </style>
 </head>
 <body>
-    <header class="header">
-        <div class="navbar-container">
-            <a href="{% url 'index' %}" class="logo" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
-                <!-- Место под логотип (Спецификация ДЭ) -->
-                <div style="width: 35px; height: 35px; background-color: #cccccc; color: black; border: 1px solid #000000; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; text-transform: uppercase;">
-                    Лого
-                </div>
-                <span style="color: #000000; font-weight: bold;">Пассажирам.РФ</span>
-            </a>
-            <nav class="nav-links">
-                {% if user.is_authenticated %}
-                    <span class="user-greeting">Вы вошли как: <b>{{ user.username }}</b></span>
-                    {% if user.username == 'Admin26' %}
-                        <a href="{% url 'admin_panel' %}" class="nav-link">Панель управления</a>
-                    {% else %}
-                        <a href="{% url 'cabinet' %}" class="nav-link">Кабинет</a>
-                        <a href="{% url 'apply' %}" class="nav-link">Подать Заявку</a>
-                    {% endif %}
-                    <a href="{% url 'logout' %}" class="nav-link btn-logout">Выйти</a>
-                {% else %}
-                    <a href="{% url 'login' %}" class="nav-link">Войти</a>
-                    <a href="{% url 'register' %}" class="nav-link btn-register">Регистрация</a>
-                {% endif %}
-            </nav>
-        </div>
-    </header>
-
-    <main class="main-content">
-        {% block content %}{% endblock %}
-    </main>
+    <div style="background: white; border: 1px solid black; padding: 20px; margin-bottom: 20px">
+        <span style="font-size: 20px; font-weight: bold; margin-right: 20px ">
+            Пассажирам.РФ</span>
+        {% if user.is_authenticated %}
+            Вы вошли как: <b> {{ user.username }}</b>
+            {% if user.username == 'Admin26' %}
+                <a href="">Панель управления</a>
+            {% else %}
+            <a href="#">Кабинет</a>
+            <a href="#">Подать Заявку</a>
+        {% endif %}
+        <a href="#">Выйти</a>
+    {% else %}
+        <a href="{% url 'login' %}">Войти</a>
+        <a href="{% url 'register' %}">Регистрация</a>
+    {% endif %}
+    </div>
+{% block content %}{% endblock %}
 </body>
 </html>
