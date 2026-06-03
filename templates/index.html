@@ -2,7 +2,20 @@
 {% load static %}
 
 {% block content %}
-    <h1>
-    hello
-    </h1>
+<div class="card" style="max-width: 800px; text-align: center; margin: 40px auto; padding: 48px 32px;">
+    <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.5px;">Добро пожаловать на Пассажирам.РФ</h1>
+    <p style="color: var(--text-muted); font-size: 16px; margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto;">
+        Удобный сервис для планирования ваших поездок, подачи заявок на сопровождение и управления вашим личным кабинетом пассажира.
+    </p>
+    {% if not user.is_authenticated %}
+        <div style="display: flex; justify-content: center; gap: 16px;">
+            <a href="{% url 'login' %}" class="btn-submit" style="width: auto; text-decoration: none; padding: 12px 28px;">Войти</a>
+            <a href="{% url 'register' %}" class="btn-submit" style="width: auto; text-decoration: none; padding: 12px 28px; background-color: var(--text-dark);">Регистрация</a>
+        </div>
+    {% else %}
+        <div style="font-size: 16px; font-weight: 500; color: var(--primary);">
+            Вы успешно авторизованы в системе!
+        </div>
+    {% endif %}
+</div>
 {% endblock %}
