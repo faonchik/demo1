@@ -20,6 +20,10 @@ class AuthViewsTestCase(TestCase):
         # Since it is a new user, let's use a different username
         data = {
             'username': 'newuser',
+            'email': 'newuser@example.com',
+            'full_name': 'Тестовый Пользователь',
+            'birth_date': '1995-05-15',
+            'phone': '+79999999999',
             'password1': 'newpass123',
             'password2': 'newpass123'
         }

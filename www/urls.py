@@ -1,4 +1,3 @@
-from django.contrib import admin
 from django.urls import path
 from . import views
 
@@ -7,5 +6,7 @@ urlpatterns = [
     path('login/', views.login, name='login'),
     path('logout/', views.logout, name='logout'),
     path('register/', views.register, name='register'),
-    # path('profile/', views.profile, name='profile'),
+    path('cabinet/', views.cabinet, name='cabinet'),
+    path('apply/', views.apply, name='apply'),
+    path('admin-panel/', views.admin_panel, name='admin_panel'),
 ]

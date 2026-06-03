@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Слайдер в личном кабинете (Спецификация Модуля 2) -->
+<div class="slider-container" style="position: relative; width: 100%; max-width: 800px; height: 280px; margin: 0 auto 30px auto; overflow: hidden; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+    <div class="slides" style="display: flex; width: 400%; height: 100%; transition: transform 0.5s ease-in-out;">
+        <div class="slide" style="width: 25%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; padding: 40px; text-align: center;">
+            <h3 style="font-size: 24px; margin-bottom: 12px; font-weight: 700;">Стань водителем автобуса!</h3>
+            <p style="font-size: 15px; opacity: 0.9;">Обучение на категорию D. Удобный график занятий и гарантированное трудоустройство.</p>
+        </div>
+        <div class="slide" style="width: 25%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(135deg, #065f46, #10b981); color: white; padding: 40px; text-align: center;">
+            <h3 style="font-size: 24px; margin-bottom: 12px; font-weight: 700;">Управляй электробусом!</h3>
+            <p style="font-size: 15px; opacity: 0.9;">Экологичный и инновационный транспорт будущего. Бесплатное обучение от города.</p>
+        </div>
+        <div class="slide" style="width: 25%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(135deg, #7c2d12, #f97316); color: white; padding: 40px; text-align: center;">
+            <h3 style="font-size: 24px; margin-bottom: 12px; font-weight: 700;">Трамвайные маршруты</h3>
+            <p style="font-size: 15px; opacity: 0.9;">Классика городского транспорта. Современные вагоны «Витязь-М» ждут вас.</p>
+        </div>
+        <div class="slide" style="width: 25%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(135deg, #581c87, #a855f7); color: white; padding: 40px; text-align: center;">
+            <h3 style="font-size: 24px; margin-bottom: 12px; font-weight: 700;">Пассажирам.РФ</h3>
+            <p style="font-size: 15px; opacity: 0.9;">Мы заботимся о безопасности и комфорте каждой поездки.</p>
+        </div>
+    </div>
+    
+    <!-- Кнопки навигации -->
+    <button class="slider-btn prev-btn" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.4); border: none; color: white; font-size: 20px; font-weight: 700; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s;">&#10094;</button>
+    <button class="slider-btn next-btn" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.4); border: none; color: white; font-size: 20px; font-weight: 700; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s;">&#10095;</button>
+</div>
+
+<!-- Личный кабинет контент -->
+<div style="background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 32px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); max-width: 900px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border-color); padding-bottom: 16px; margin-bottom: 24px;">
+        <h2 style="font-size: 24px; font-weight: 700; color: var(--text-dark);">
+            Личный кабинет пассажира
+        </h2>
+        <a href="{% url 'apply' %}" class="btn-submit" style="width: auto; margin-top: 0; padding: 10px 20px; text-decoration: none;">
+            Подать заявку на обучение
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div style="padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-weight: 500; font-size: 14px; background-color: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 16px;">История ваших заявок</h3>
+    
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="border-bottom: 2px solid var(--border-color); background-color: #f8fafc;">
+                <th style="padding: 12px 16px; font-weight: 600; font-size: 14px;">ID</th>
+                <th style="padding: 12px 16px; font-weight: 600; font-size: 14px;">Вид транспорта</th>
+                <th style="padding: 12px 16px; font-weight: 600; font-size: 14px;">Дата старта</th>
+                <th style="padding: 12px 16px; font-weight: 600; font-size: 14px;">Способ оплаты</th>
+                <th style="padding: 12px 16px; font-weight: 600; font-size: 14px;">Статус</th>
+                <th style="padding: 12px 16px; font-weight: 600; font-size: 14px;">Отзыв об услуге</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                    <td style="padding: 16px; font-size: 14px; font-weight: 500;">#{{ app.id }}</td>
+                    <td style="padding: 16px; font-size: 14px;">{{ app.get_transport_type_display }}</td>
+                    <td style="padding: 16px; font-size: 14px;">{{ app.start_date|date:"d.m.Y" }}</td>
+                    <td style="padding: 16px; font-size: 14px;">{{ app.get_payment_method_display }}</td>
+                    <td style="padding: 16px; font-size: 14px;">
+                        <span style="padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600;
+                            {% if app.status == 'new' %}
+                                background-color: #fef3c7; color: #d97706;
+                            {% elif app.status == 'training' %}
+                                background-color: #dbeafe; color: #2563eb;
+                            {% elif app.status == 'completed' %}
+                                background-color: #dcfce7; color: #16a34a;
+                            {% endif %}">
+                            {{ app.get_status_display }}
+                        </span>
+                    </td>
+                    <td style="padding: 16px; font-size: 14px; width: 35%;">
+                        {% if app.status != 'new' %}
+                            {% if app.reviews.exists %}
+                                <div style="background-color: #f8fafc; border: 1px solid var(--border-color); padding: 8px 12px; border-radius: 6px; font-size: 13px; color: var(--text-dark);">
+                                    <b>Ваш отзыв:</b> {{ app.reviews.first.text }}
+                                </div>
+                            {% else %}
+                                <form method="post" style="display: flex; gap: 8px; margin: 0;">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="application_id" value="{{ app.id }}">
+                                    <input type="hidden" name="submit_review" value="1">
+                                    <input type="text" name="review_text" required placeholder="Напишите отзыв..." style="flex: 1; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;">
+                                    <button type="submit" class="btn-submit" style="width: auto; margin: 0; padding: 6px 12px; font-size: 12px;">Отправить</button>
+                                </form>
+                            {% endif %}
+                        {% else %}
+                            <span style="font-size: 12px; color: var(--text-muted); font-style: italic;">Доступно после начала обучения</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="6" style="padding: 32px; text-align: center; color: var(--text-muted); font-size: 15px;">
+                        Вы еще не подавали заявок на обучение.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const slides = document.querySelector(".slides");
+        const slideList = document.querySelectorAll(".slide");
+        const prevBtn = document.querySelector(".prev-btn");
+        const nextBtn = document.querySelector(".next-btn");
+        
+        let currentIndex = 0;
+        const totalSlides = slideList.length;
+        let intervalId;
+        
+        function updateSlider() {
+            slides.style.transform = `translateX(-${currentIndex * 25}%)`;
+        }
+        
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateSlider();
+        }
+        
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        }
+        
+        function startAutoPlay() {
+            intervalId = setInterval(nextSlide, 3000);
+        }
+        
+        function stopAutoPlay() {
+            clearInterval(intervalId);
+        }
+        
+        nextBtn.addEventListener("click", () => {
+            stopAutoPlay();
+            nextSlide();
+            startAutoPlay();
+        });
+        
+        prevBtn.addEventListener("click", () => {
+            stopAutoPlay();
+            prevSlide();
+            startAutoPlay();
+        });
+        
+        document.querySelectorAll(".slider-btn").forEach(btn => {
+            btn.addEventListener("mouseover", () => btn.style.background = "rgba(0,0,0,0.7)");
+            btn.addEventListener("mouseout", () => btn.style.background = "rgba(0,0,0,0.4)");
+        });
+        
+        startAutoPlay();
+    });
+</script>
+
+{% endblock %}
