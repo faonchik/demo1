@@ -1,106 +1,106 @@
 {% extends 'base.html' %}
 {% block content %}
 
-<!-- Слайдер в личном кабинете (Спецификация Модуля 2) -->
-<div class="slider-container" style="position: relative; width: 100%; max-width: 800px; height: 280px; margin: 0 auto 30px auto; overflow: hidden; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<!-- Слайдер в личном кабинете (Спецификация Модуля 2) - Простой дизайн -->
+<div class="slider-container" style="position: relative; width: 100%; max-width: 800px; height: 250px; margin: 0 auto 20px auto; overflow: hidden; border: 1px solid black; background: #eee;">
     <div class="slides" style="display: flex; width: 400%; height: 100%; transition: transform 0.5s ease-in-out;">
-        <div class="slide" style="width: 25%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; padding: 40px; text-align: center;">
-            <h3 style="font-size: 24px; margin-bottom: 12px; font-weight: 700;">Стань водителем автобуса!</h3>
-            <p style="font-size: 15px; opacity: 0.9;">Обучение на категорию D. Удобный график занятий и гарантированное трудоустройство.</p>
+        <div class="slide" style="width: 25%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background-color: #0000ff; color: white; padding: 20px; text-align: center;">
+            <h3 style="font-size: 20px; margin-bottom: 10px;">Стань водителем автобуса!</h3>
+            <p>Обучение на категорию D. Удобный график занятий и гарантированное трудоустройство.</p>
         </div>
-        <div class="slide" style="width: 25%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(135deg, #065f46, #10b981); color: white; padding: 40px; text-align: center;">
-            <h3 style="font-size: 24px; margin-bottom: 12px; font-weight: 700;">Управляй электробусом!</h3>
-            <p style="font-size: 15px; opacity: 0.9;">Экологичный и инновационный транспорт будущего. Бесплатное обучение от города.</p>
+        <div class="slide" style="width: 25%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background-color: #008000; color: white; padding: 20px; text-align: center;">
+            <h3 style="font-size: 20px; margin-bottom: 10px;">Управляй электробусом!</h3>
+            <p>Экологичный и инновационный транспорт будущего. Бесплатное обучение от города.</p>
         </div>
-        <div class="slide" style="width: 25%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(135deg, #7c2d12, #f97316); color: white; padding: 40px; text-align: center;">
-            <h3 style="font-size: 24px; margin-bottom: 12px; font-weight: 700;">Трамвайные маршруты</h3>
-            <p style="font-size: 15px; opacity: 0.9;">Классика городского транспорта. Современные вагоны «Витязь-М» ждут вас.</p>
+        <div class="slide" style="width: 25%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background-color: #ff0000; color: white; padding: 20px; text-align: center;">
+            <h3 style="font-size: 20px; margin-bottom: 10px;">Трамвайные маршруты</h3>
+            <p>Классика городского транспорта. Современные вагоны «Витязь-М» ждут вас.</p>
         </div>
-        <div class="slide" style="width: 25%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(135deg, #581c87, #a855f7); color: white; padding: 40px; text-align: center;">
-            <h3 style="font-size: 24px; margin-bottom: 12px; font-weight: 700;">Пассажирам.РФ</h3>
-            <p style="font-size: 15px; opacity: 0.9;">Мы заботимся о безопасности и комфорте каждой поездки.</p>
+        <div class="slide" style="width: 25%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background-color: #800080; color: white; padding: 20px; text-align: center;">
+            <h3 style="font-size: 20px; margin-bottom: 10px;">Пассажирам.РФ</h3>
+            <p>Мы заботимся о безопасности и комфорте каждой поездки.</p>
         </div>
     </div>
     
     <!-- Кнопки навигации -->
-    <button class="slider-btn prev-btn" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.4); border: none; color: white; font-size: 20px; font-weight: 700; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s;">&#10094;</button>
-    <button class="slider-btn next-btn" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.4); border: none; color: white; font-size: 20px; font-weight: 700; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s;">&#10095;</button>
+    <button class="slider-btn prev-btn" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: #ffffff; border: 1px solid black; color: black; font-size: 16px; font-weight: bold; width: 35px; height: 35px; cursor: pointer; display: flex; align-items: center; justify-content: center;">&lt;</button>
+    <button class="slider-btn next-btn" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: #ffffff; border: 1px solid black; color: black; font-size: 16px; font-weight: bold; width: 35px; height: 35px; cursor: pointer; display: flex; align-items: center; justify-content: center;">&gt;</button>
 </div>
 
-<!-- Личный кабинет контент -->
-<div style="background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 32px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); max-width: 900px; margin: 0 auto;">
-    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border-color); padding-bottom: 16px; margin-bottom: 24px;">
-        <h2 style="font-size: 24px; font-weight: 700; color: var(--text-dark);">
+<!-- Личный кабинет контент - Простой дизайн -->
+<div style="border: 1px solid black; padding: 20px; background-color: white;">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid black; padding-bottom: 10px; margin-bottom: 20px;">
+        <h2 style="font-size: 20px; color: black; margin: 0;">
             Личный кабинет пассажира
         </h2>
-        <a href="{% url 'apply' %}" class="btn-submit" style="width: auto; margin-top: 0; padding: 10px 20px; text-decoration: none;">
+        <a href="{% url 'apply' %}" class="btn-submit" style="width: auto; margin-top: 0; padding: 8px 15px; text-decoration: none; display: inline-block;">
             Подать заявку на обучение
         </a>
     </div>
 
     {% if messages %}
         {% for message in messages %}
-            <div style="padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-weight: 500; font-size: 14px; background-color: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;">
+            <div style="padding: 10px; border: 1px solid green; background-color: #e6ffe6; color: green; margin-bottom: 15px; font-size: 13px;">
                 {{ message }}
             </div>
         {% endfor %}
     {% endif %}
 
-    <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 16px;">История ваших заявок</h3>
+    <h3 style="font-size: 16px; margin-bottom: 10px; font-weight: bold;">История ваших заявок</h3>
     
-    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+    <table style="width: 100%; border-collapse: collapse; text-align: left; border: 1px solid black;">
         <thead>
-            <tr style="border-bottom: 2px solid var(--border-color); background-color: #f8fafc;">
-                <th style="padding: 12px 16px; font-weight: 600; font-size: 14px;">ID</th>
-                <th style="padding: 12px 16px; font-weight: 600; font-size: 14px;">Вид транспорта</th>
-                <th style="padding: 12px 16px; font-weight: 600; font-size: 14px;">Дата старта</th>
-                <th style="padding: 12px 16px; font-weight: 600; font-size: 14px;">Способ оплаты</th>
-                <th style="padding: 12px 16px; font-weight: 600; font-size: 14px;">Статус</th>
-                <th style="padding: 12px 16px; font-weight: 600; font-size: 14px;">Отзыв об услуге</th>
+            <tr style="border-bottom: 1px solid black; background-color: #f0f0f0;">
+                <th style="padding: 8px; border: 1px solid black; font-size: 13px;">ID</th>
+                <th style="padding: 8px; border: 1px solid black; font-size: 13px;">Вид транспорта</th>
+                <th style="padding: 8px; border: 1px solid black; font-size: 13px;">Дата старта</th>
+                <th style="padding: 8px; border: 1px solid black; font-size: 13px;">Способ оплаты</th>
+                <th style="padding: 8px; border: 1px solid black; font-size: 13px;">Статус</th>
+                <th style="padding: 8px; border: 1px solid black; font-size: 13px;">Отзыв об услуге</th>
             </tr>
         </thead>
         <tbody>
             {% for app in applications %}
-                <tr style="border-bottom: 1px solid var(--border-color);">
-                    <td style="padding: 16px; font-size: 14px; font-weight: 500;">#{{ app.id }}</td>
-                    <td style="padding: 16px; font-size: 14px;">{{ app.get_transport_type_display }}</td>
-                    <td style="padding: 16px; font-size: 14px;">{{ app.start_date|date:"d.m.Y" }}</td>
-                    <td style="padding: 16px; font-size: 14px;">{{ app.get_payment_method_display }}</td>
-                    <td style="padding: 16px; font-size: 14px;">
-                        <span style="padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600;
+                <tr style="border-bottom: 1px solid black;">
+                    <td style="padding: 8px; border: 1px solid black; font-size: 13px;">#{{ app.id }}</td>
+                    <td style="padding: 8px; border: 1px solid black; font-size: 13px;">{{ app.get_transport_type_display }}</td>
+                    <td style="padding: 8px; border: 1px solid black; font-size: 13px;">{{ app.start_date|date:"d.m.Y" }}</td>
+                    <td style="padding: 8px; border: 1px solid black; font-size: 13px;">{{ app.get_payment_method_display }}</td>
+                    <td style="padding: 8px; border: 1px solid black; font-size: 13px;">
+                        <span style="font-weight: bold;
                             {% if app.status == 'new' %}
-                                background-color: #fef3c7; color: #d97706;
+                                color: orange;
                             {% elif app.status == 'training' %}
-                                background-color: #dbeafe; color: #2563eb;
+                                color: blue;
                             {% elif app.status == 'completed' %}
-                                background-color: #dcfce7; color: #16a34a;
+                                color: green;
                             {% endif %}">
                             {{ app.get_status_display }}
                         </span>
                     </td>
-                    <td style="padding: 16px; font-size: 14px; width: 35%;">
+                    <td style="padding: 8px; border: 1px solid black; font-size: 13px;">
                         {% if app.status != 'new' %}
                             {% if app.reviews.exists %}
-                                <div style="background-color: #f8fafc; border: 1px solid var(--border-color); padding: 8px 12px; border-radius: 6px; font-size: 13px; color: var(--text-dark);">
+                                <div style="background-color: #fafafa; border: 1px solid #ccc; padding: 5px; font-size: 12px;">
                                     <b>Ваш отзыв:</b> {{ app.reviews.first.text }}
                                 </div>
                             {% else %}
-                                <form method="post" style="display: flex; gap: 8px; margin: 0;">
+                                <form method="post" style="display: flex; gap: 5px; margin: 0;">
                                     {% csrf_token %}
                                     <input type="hidden" name="application_id" value="{{ app.id }}">
                                     <input type="hidden" name="submit_review" value="1">
-                                    <input type="text" name="review_text" required placeholder="Напишите отзыв..." style="flex: 1; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;">
-                                    <button type="submit" class="btn-submit" style="width: auto; margin: 0; padding: 6px 12px; font-size: 12px;">Отправить</button>
+                                    <input type="text" name="review_text" required placeholder="Напишите отзыв..." style="flex: 1; padding: 4px; border: 1px solid black; font-size: 12px;">
+                                    <button type="submit" class="btn-submit" style="width: auto; margin: 0; padding: 4px 8px; font-size: 11px;">Отправить</button>
                                 </form>
                             {% endif %}
                         {% else %}
-                            <span style="font-size: 12px; color: var(--text-muted); font-style: italic;">Доступно после начала обучения</span>
+                            <span style="font-size: 11px; color: #666; font-style: italic;">Доступно после начала обучения</span>
                         {% endif %}
                     </td>
                 </tr>
             {% empty %}
                 <tr>
-                    <td colspan="6" style="padding: 32px; text-align: center; color: var(--text-muted); font-size: 15px;">
+                    <td colspan="6" style="padding: 20px; text-align: center; color: #666; font-size: 13px;">
                         Вы еще не подавали заявок на обучение.
                     </td>
                 </tr>
@@ -152,11 +152,6 @@
             stopAutoPlay();
             prevSlide();
             startAutoPlay();
-        });
-        
-        document.querySelectorAll(".slider-btn").forEach(btn => {
-            btn.addEventListener("mouseover", () => btn.style.background = "rgba(0,0,0,0.7)");
-            btn.addEventListener("mouseout", () => btn.style.background = "rgba(0,0,0,0.4)");
         });
         
         startAutoPlay();
