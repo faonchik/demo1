@@ -1,13 +1,1 @@
-.venv/
-venv/
-*.pyc
-__pycache__/
-db.sqlite3
-.idea/
-.vscode/
-*.log
-local_settings.py
-media/
-staticfiles/
-extracted_zip/
-.DS_Store
+# Empty gitignore to allow tracking all files
