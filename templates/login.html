@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card" style="max-width: 400px; margin: 50px auto;">
+    <h2>Вход в систему</h2>
+    {% if error %}<p style="color:red;">{{ error }}</p>{% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <div style="margin-bottom:10px;">
+            <label>Логин:</label><br>
+            <input type="text" name="username" required style="width:100%;">
+        </div>
+        <div style="margin-bottom:10px;">
+            <label>Пароль:</label><br>
+            <input type="password" name="password" required style="width:100%;">
+        </div>
+        <button type="submit">Войти</button>
+    </form>
+    <p style="margin-top:15px;">Еще не зарегистрированы? <a href="{% url 'register' %}">Регистрация</a></p>
+</div>
+{% endblock %}

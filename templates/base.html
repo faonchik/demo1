@@ -1,0 +1,29 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Пассажирам.РФ</title>
+</head>
+<body>
+    <div style="background: white; border: 1px solid black; padding: 20px; margin-bottom: 20px">
+        <span style="font-size: 20px; font-weight: bold; margin-right: 20px ">
+            Пассажирам.РФ</span>
+        {% if user.is_authenticated %}
+            Вы вошли как: <b> {{ user.username }}</b>
+            {% if user.username == 'Admin26' %}
+                <a href="">Панель управления</a>
+            {% else %}
+            <a href="#">Кабинет</a>
+            <a href="#">Подать Заявку</a>
+        {% endif %}
+        <a href="#">Выйти</a>
+    {% else %}
+        <a href="{% url 'login' %}">Войти</a>
+        <a href="{% url 'register' %}">Регистрация</a>
+    {% endif %}
+    </div>
+{% block content %}{% endblock %}
+</body>
+</html>
